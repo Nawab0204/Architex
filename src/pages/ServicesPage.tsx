@@ -1,85 +1,141 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
-import { ServicesGrid } from '../components/ServicesGrid';
-import { ProcessSection } from '../components/ProcessSection';
-import { TrustSection } from '../components/TrustSection';
-import { CTASection } from '../components/CTASection';
-import { ProjectDrawingsViewer } from '../components/ProjectDrawingsViewer';
-import { SERVICES } from '../data/services';
-import { FileText, CheckCircle2, ArrowRight } from 'lucide-react';
+import { EditorialImage } from '../components/EditorialImage';
 import { Link } from '../context/NavigationContext';
+import { SERVICES } from '../data/services';
+import { ArrowRight } from 'lucide-react';
 
 export function ServicesPage() {
-  // Aggregate sample planning drawings from all services
-  const allPlanningDrawings = SERVICES.flatMap((s) => s.planningDrawings || []).slice(0, 6);
-
   return (
-    <div className="min-h-screen flex flex-col bg-[#f4f1ea] w-full">
-      <Header isTransparentInitially={false} />
+    <div className="min-h-screen flex flex-col bg-[#f4f1ea] text-[#1a1a1a]">
+      <Header isTransparentInitially={true} />
 
-      <main className="flex-1 pt-24 sm:pt-28 w-full">
-        {/* Banner */}
-        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 border-b border-[#dcd8cc]">
-          <div className="flex items-center gap-2.5 mb-3.5">
-            <span className="inline-block w-6 h-[1px] bg-[#1a1a1a]" />
-            <span className="text-[11px] font-semibold tracking-[0.25em] uppercase text-[#736e65]">
-              ARCHITECTURAL SERVICES • RA ARCHITECTS
-            </span>
-          </div>
+      <main className="flex-1">
+        {/* Full-bleed atmospheric services banner */}
+        <section className="relative min-h-[58vh] sm:min-h-[64vh] flex items-end overflow-hidden bg-[#141413]">
+          <EditorialImage
+            src="/images/pexels/pexels-hillside-stone.jpg"
+            alt="Contemporary stone and glass residential house in morning daylight"
+            loading="eager"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/42 to-black/32 pointer-events-none"
+            aria-hidden="true"
+          />
 
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.02em] text-[#1a1a1a] leading-[1.1]">
-            Our Services & Planning Deliverables
-          </h1>
-
-          <p className="mt-4 text-base sm:text-xl text-[#5c5850] max-w-3xl font-light leading-relaxed">
-            From initial measured surveys and spatial planning to statutory planning permissions, building regulations, and 3D visualisations across Birmingham and the West Midlands.
-          </p>
-        </div>
-
-        {/* All Services Grid */}
-        <ServicesGrid />
-
-        {/* FEATURED PLANNING DRAWINGS & TECHNICAL BLUEPRINTS SHOWCASE */}
-        <section className="py-20 sm:py-28 bg-white border-y border-[#dcd8cc] w-full">
-          <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 space-y-10">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <FileText className="w-4 h-4 text-[#C51B18]" />
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#736e65]">
-                    PLANNING DRAWINGS & SUBMISSIONS
-                  </span>
-                </div>
-                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1a1a1a]">
-                  Technical Planning Documentation
-                </h2>
+          <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-14 sm:pb-20 pt-32">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+              <div className="space-y-4 max-w-2xl">
+                <h1 className="font-serif text-[clamp(2.6rem,5.5vw,4.75rem)] font-normal text-white leading-[1.05] tracking-[-0.02em]">
+                  Services
+                </h1>
+                <p className="text-base sm:text-xl text-white/90 font-light leading-relaxed max-w-[50ch]">
+                  Three focused stages taking UK homeowners from early concepts through planning and technical drawings.
+                </p>
               </div>
-              <p className="text-sm text-[#5c5850] max-w-xl font-light">
-                Every application we submit to local planning authorities is supported by high-precision measured drawings, statutory site block plans, and coordinated construction details.
-              </p>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#D01020] hover:bg-[#b00d1b] text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
+              >
+                <span>Book your consultation</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-
-            {/* Drawing Viewer */}
-            <ProjectDrawingsViewer
-              drawings={allPlanningDrawings}
-              projectTitle="Real Life Architecture Planning & Technical Packages"
-            />
           </div>
         </section>
 
-        {/* Practice Trust & Standards */}
-        <TrustSection />
+        {/* Three alternating image-led service spreads */}
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 divide-y divide-[#dcd8cc]">
+          {SERVICES.map((service, idx) => (
+            <section
+              key={service.id}
+              id={service.slug}
+              className="py-14 sm:py-20 first:pt-0 scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
+            >
+              <div className={`lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <Link href={`/services/${service.slug}`} className="group block">
+                  {service.isDrawing ? (
+                    <div className="bg-white border border-[#dcd8cc] aspect-[16/10] p-4 sm:p-8 flex items-center justify-center overflow-hidden">
+                      <EditorialImage
+                        src={service.image}
+                        alt={service.imageAlt}
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
+                    </div>
+                  ) : (
+                    <div className="bg-[#e8e4da] border border-[#dcd8cc] aspect-[16/10] overflow-hidden">
+                      <EditorialImage
+                        src={service.image}
+                        alt={service.imageAlt}
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  )}
+                </Link>
+              </div>
 
-        {/* 6 Stage Roadmap */}
-        <ProcessSection showCta={false} />
+              <div
+                className={`lg:col-span-5 space-y-5 ${
+                  idx % 2 === 1 ? 'lg:order-1' : ''
+                }`}
+              >
+                <span className="font-mono text-xs tabular-nums text-[#736e65] block">
+                  0{idx + 1}
+                </span>
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.02em] leading-[1.1] text-[#1a1a1a]">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="hover:text-[#D01020] transition-colors"
+                  >
+                    {service.title}
+                  </Link>
+                </h2>
+                <p className="text-base text-[#5c5850] font-light leading-relaxed max-w-[44ch]">
+                  {service.shortDescription}
+                </p>
+                <div className="pt-1">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-[#1a1a1a] hover:text-[#D01020] transition-colors underline underline-offset-4 decoration-[#dcd8cc] hover:decoration-[#D01020] whitespace-nowrap"
+                  >
+                    <span>Explore {service.title}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </section>
+          ))}
+        </div>
 
-        {/* CTA */}
-        <CTASection
-          id="services-page-cta"
-          title="Discuss your project requirements with Real Life Architecture."
-          subtitle="We tailor our architectural scope to suit your exact stage of development and project goals."
-        />
+        {/* Full-bleed closing invitation */}
+        <section className="relative overflow-hidden bg-[#141413] text-white">
+          <EditorialImage
+            src="/images/pexels/pexels-garden-residence.jpg"
+            alt=""
+            ariaHidden={true}
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.28] pointer-events-none select-none"
+          />
+          <div
+            className="absolute inset-0 bg-[#141413]/75 pointer-events-none"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <h2 className="font-serif text-2xl sm:text-4xl font-normal text-white max-w-[26ch]">
+              Unsure where your project starts?
+            </h2>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#D01020] hover:bg-[#b00d1b] text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>Book your consultation</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </section>
       </main>
 
       <Footer />

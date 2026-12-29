@@ -1,49 +1,93 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
-import { ProjectsGrid } from '../components/ProjectsGrid';
-import { CTASection } from '../components/CTASection';
+import { EditorialImage } from '../components/EditorialImage';
+import { ProjectCard } from '../components/ProjectCard';
+import { PROJECTS } from '../data/projects';
+import { ProjectCategory } from '../types';
+
+const FILTER_CATEGORIES: ProjectCategory[] = [
+  'All',
+  'Residential',
+  'Facade Study',
+  'Civic & Landscape',
+  'Infrastructure',
+  'Open-Source Study',
+];
 
 export function ProjectsPage() {
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
+
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === 'All') return PROJECTS;
+    return PROJECTS.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#ffffff]">
-      <Header isTransparentInitially={false} />
+    <div className="min-h-screen flex flex-col bg-[#f4f1ea] text-[#1a1a1a]">
+      <Header isTransparentInitially={true} />
 
-      <main className="flex-1 pt-24 sm:pt-28">
-        {/* Top Clean Header Banner */}
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 border-b border-[#e5e7eb]">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="w-2.5 h-[2px] bg-[#D01020]" />
-              <span className="text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#D01020]">
-                RAARCHITEX PORTFOLIO
-              </span>
+      <main className="flex-1">
+        {/* Full-bleed atmospheric projects header */}
+        <section className="relative min-h-[48vh] sm:min-h-[54vh] flex items-end overflow-hidden bg-[#141413]">
+          <EditorialImage
+            src="/images/pexels/pexels-twilight-residence.jpg"
+            alt="Contemporary stone and cedar residential elevation at dusk"
+            loading="eager"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.62]"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/45 to-black/38 pointer-events-none"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-12 sm:pb-16 pt-28">
+            <div className="max-w-2xl space-y-3">
+              <h1 className="font-serif text-[clamp(2.6rem,5.5vw,4.75rem)] font-normal text-white leading-[1.05] tracking-[-0.02em]">
+                Projects
+              </h1>
+              <p className="text-base sm:text-lg text-white/88 font-light leading-relaxed max-w-[52ch]">
+                ARCHITEX archive drawings alongside two attributed open-source reference studies.
+              </p>
             </div>
+          </div>
+        </section>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-bold tracking-tight text-[#111827]">
-              Our Portfolio
-            </h1>
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-20 sm:pb-28">
+          <div
+            className="flex flex-wrap items-center gap-2 py-8 border-b border-[#dcd8cc]"
+            role="tablist"
+            aria-label="Filter projects by category"
+          >
+            {FILTER_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCategory(category)}
+                  className={`px-4 py-2 text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors border cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D01020] ${
+                    isActive
+                      ? 'bg-[#1a1a1a] text-[#f4f1ea] border-[#1a1a1a]'
+                      : 'bg-transparent text-[#5c5850] border-[#dcd8cc] hover:border-[#1a1a1a] hover:text-[#1a1a1a]'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
 
-            <p className="mt-3 text-sm sm:text-base text-[#4b5563] font-light leading-relaxed">
-              Bespoke residential architecture, modern open-plan extensions, loft transformations, and new build dwellings.
-            </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-14 sm:gap-y-16 pt-12">
+            {filteredProjects.map((project) => (
+              <div key={project.id}>
+                <ProjectCard project={project} />
+              </div>
+            ))}
           </div>
         </div>
-
-        {/* Gallery View with Clean Dropdown Filter Button */}
-        <ProjectsGrid
-          title="Featured Architectural Works"
-          subtitle=""
-          eyebrow=""
-          showFilters={true}
-        />
-
-        {/* Bottom Consultation CTA */}
-        <CTASection
-          id="projects-page-cta"
-          title="Ready to discuss your architectural project?"
-          subtitle="Whether you are planning a rear extension, a whole-house remodelling, or a new build development, our team is ready to help."
-        />
       </main>
 
       <Footer />

@@ -1,85 +1,105 @@
 import React from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
-import { Link } from '../context/NavigationContext';
+import { SITE } from '../data/site';
 
 export function LegalPage({ type }: { type: 'privacy' | 'cookies' | 'terms' }) {
   const titles = {
     privacy: 'Privacy Policy',
     cookies: 'Cookie Policy',
-    terms: 'Terms & Conditions',
+    terms: 'Terms',
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f4f1ea]">
+    <div className="min-h-screen flex flex-col bg-[#f4f1ea] text-[#1a1a1a]">
       <Header isTransparentInitially={false} />
 
-      <main className="flex-1 pt-24 sm:pt-28 pb-20">
-        <div className="max-w-[840px] mx-auto px-5 sm:px-8 py-10 sm:py-16">
-          <div className="flex items-center gap-2.5 mb-3.5">
-            <span className="inline-block w-6 h-[1px] bg-[#1a1a1a]" />
-            <span className="text-[11px] font-semibold tracking-[0.25em] uppercase text-[#736e65]">
-              LEGAL & COMPLIANCE • PRACTICE
-            </span>
+      <main className="flex-1">
+        <section className="relative overflow-hidden border-b border-[#dcd8cc] bg-[#f4f1ea] pt-28 sm:pt-32 pb-12">
+          <img
+            src="/images/pexels/pexels-curved-modern.jpg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.07] grayscale pointer-events-none select-none"
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="relative z-10 max-w-[860px] mx-auto px-5 sm:px-8 space-y-2">
+            <h1 className="font-serif text-4xl sm:text-5xl font-normal tracking-[-0.02em]">
+              {titles[type]}
+            </h1>
+            <p className="text-xs text-[#736e65] font-mono">
+              {SITE.brandName} · {SITE.domain}
+            </p>
           </div>
+        </section>
 
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-[-0.02em] text-[#1a1a1a] mb-8">
-            {titles[type]}
-          </h1>
+        <div className="max-w-[860px] mx-auto px-5 sm:px-8 py-14 sm:py-20 space-y-10">
 
-          <div className="bg-white border border-[#dcd8cc] p-8 sm:p-12 space-y-6 text-sm sm:text-base text-[#4a4740] leading-relaxed font-light shadow-[6px_6px_0px_0px_rgba(26,26,26,0.04)]">
-            <p className="font-mono text-xs text-[#736e65]">Last updated: January 2026</p>
-
+          <div className="space-y-6 text-sm sm:text-base text-[#5c5850] font-light leading-relaxed max-w-[65ch]">
             {type === 'privacy' && (
               <>
-                <h2 className="font-serif text-xl font-normal text-[#1a1a1a] pt-4">1. Information We Collect</h2>
-                <p>
-                  Real Life Architecture collects personal information that you voluntarily provide when submitting enquiry forms through our website (such as your name, email address, telephone number, site location, and project briefs).
-                </p>
-
-                <h2 className="font-serif text-xl font-normal text-[#1a1a1a] pt-4">2. How We Use Your Information</h2>
-                <p>
-                  We use your contact details solely to evaluate your architectural enquiry, respond to questions, schedule site consultations, and provide tailored fee proposals. We do not sell or distribute your data to third parties for marketing purposes.
-                </p>
-
-                <h2 className="font-serif text-xl font-normal text-[#1a1a1a] pt-4">3. Data Security & Retention</h2>
-                <p>
-                  All project documents and personal data are handled in strict accordance with UK GDPR and Data Protection regulations.
-                </p>
+                <div className="space-y-2">
+                  <h2 className="font-serif text-2xl font-normal text-[#1a1a1a]">
+                    Information you share with us
+                  </h2>
+                  <p>
+                    When you email or call {SITE.brandName} about a project, we use the contact details and property information you provide only to respond to your enquiry and discuss potential architectural services.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h2 className="font-serif text-2xl font-normal text-[#1a1a1a]">
+                    Data protection
+                  </h2>
+                  <p>
+                    We handle personal information in accordance with UK data protection legislation and do not sell your details to third parties.
+                  </p>
+                </div>
               </>
             )}
 
             {type === 'cookies' && (
-              <>
-                <h2 className="font-serif text-xl font-normal text-[#1a1a1a] pt-4">1. What Are Cookies</h2>
+              <div className="space-y-2">
+                <h2 className="font-serif text-2xl font-normal text-[#1a1a1a]">
+                  Essential site functionality
+                </h2>
                 <p>
-                  Cookies are small text files placed on your device to ensure basic website functionality, navigation preferences, and anonymous performance analytics.
+                  This website is designed to operate without intrusive advertising trackers. You can manage or disable cookies at any time through your browser settings.
                 </p>
-
-                <h2 className="font-serif text-xl font-normal text-[#1a1a1a] pt-4">2. Managing Cookies</h2>
-                <p>
-                  You may configure your browser settings to decline cookies if preferred. Essential cookies required for basic navigation will continue to function.
-                </p>
-              </>
+              </div>
             )}
 
             {type === 'terms' && (
               <>
-                <h2 className="font-serif text-xl font-normal text-[#1a1a1a] pt-4">1. Website Terms of Use</h2>
-                <p>
-                  All architectural drawings, project photographs, renders, and written content displayed on this website are the intellectual property of Real Life Architecture or used with client consent. No content may be reproduced without prior written permission.
-                </p>
-
-                <h2 className="font-serif text-xl font-normal text-[#1a1a1a] pt-4">2. Architectural Consultations & Proposals</h2>
-                <p>
-                  Information on this website is for general informational purposes. Formal architectural appointments and statutory services are governed by written appointment contracts agreed with individual clients.
-                </p>
+                <div className="space-y-2">
+                  <h2 className="font-serif text-2xl font-normal text-[#1a1a1a]">
+                    Website content
+                  </h2>
+                  <p>
+                    Drawings, images and written material displayed on this website belong to {SITE.brandName} or are used with permission and must not be reproduced without written consent.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h2 className="font-serif text-2xl font-normal text-[#1a1a1a]">
+                    Informational nature
+                  </h2>
+                  <p>
+                    Information published here is provided as general guidance only. Formal architectural appointments, fees and scope are agreed separately in writing.
+                  </p>
+                </div>
               </>
             )}
 
-            <div className="pt-6 border-t border-[#dcd8cc] text-xs font-mono text-[#736e65]">
-              For any questions regarding our policies, please contact <a href="mailto:studio@architex.co.uk" className="underline text-[#1a1a1a]">studio@architex.co.uk</a>.
-            </div>
+            <p className="pt-6 border-t border-[#dcd8cc] text-sm">
+              For questions about these notices, please contact{' '}
+              <a
+                href={`mailto:${SITE.contact.email}`}
+                className="text-[#1a1a1a] hover:text-[#D01020] underline underline-offset-4 decoration-[#dcd8cc]"
+              >
+                {SITE.contact.email}
+              </a>
+              .
+            </p>
           </div>
         </div>
       </main>

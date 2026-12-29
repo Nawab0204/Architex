@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState, useTransition } 
 
 interface NavigationContextType {
   currentPath: string;
-  navigate: (path: string) => void;
+  navigate: (path: string, replace?: boolean) => void;
   isPending: boolean;
 }
 
@@ -15,7 +15,7 @@ const NavigationContext = createContext<NavigationContextType>({
 export function NavigationProvider({ children }: { children: React.ReactNode }) {
   const [currentPath, setCurrentPath] = useState(() => {
     if (typeof window !== 'undefined') {
-      return window.location.pathname + window.location.search;
+      return window.location.pathname + window.location.search + window.location.hash;
     }
     return '/';
   });
@@ -24,7 +24,7 @@ export function NavigationProvider({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     const handlePopState = () => {
       startTransition(() => {
-        setCurrentPath(window.location.pathname + window.location.search);
+        setCurrentPath(window.location.pathname + window.location.search + window.location.hash);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -33,23 +33,39 @@ export function NavigationProvider({ children }: { children: React.ReactNode }) 
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigate = (path: string) => {
+  const navigate = (path: string, replace = false) => {
     if (path.startsWith('http') || path.startsWith('mailto:') || path.startsWith('tel:')) {
-      window.open(path, '_blank', 'noopener,noreferrer');
+      window.location.href = path;
       return;
     }
 
-    if (path === currentPath) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
+    const [pathAndSearch, hash] = path.split('#');
 
     if (typeof window !== 'undefined') {
-      window.history.pushState({}, '', path);
+      if (replace) {
+        window.history.replaceState({}, '', path);
+      } else if (path !== currentPath) {
+        window.history.pushState({}, '', path);
+      }
+
       startTransition(() => {
         setCurrentPath(path);
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (hash) {
+        requestAnimationFrame(() => {
+          const el = document.getElementById(hash);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      } else if (pathAndSearch !== currentPath.split('#')[0] || replace) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   };
 
@@ -79,7 +95,7 @@ export function Link({
   id?: string;
   target?: string;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
-  [key: string]: any;
+  [key: string]: unknown;
 }) {
   const { navigate } = useNavigation();
 

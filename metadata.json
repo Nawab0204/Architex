@@ -1,6 +1,6 @@
 {
-  "name": "RAARCHITEX",
-  "description": "RAARCHITEX — Architecture | Design | Engineering. Bespoke residential architecture, planning advice, creative design, planning permissions, and building regulations across the UK.",
+  "name": "ARCHITEX",
+  "description": "ARCHITEX provides residential architectural services for UK homeowners, from initial consultation and concept design to planning, technical drawings and Building Regulations.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

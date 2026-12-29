@@ -1,49 +1,55 @@
 import React from 'react';
-import mainLogo from '../assets/Main-logo-cropped.png';
+import { SITE } from '../data/site';
 
 interface LogoProps {
   isDarkBackground?: boolean;
   className?: string;
-  imgClassName?: string;
-  showSubtitle?: boolean;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'sm' | 'md' | 'lg';
 }
 
 export function Logo({
+  isDarkBackground = false,
   className = '',
-  imgClassName = '',
-  size = 'md'
+  size = 'md',
 }: LogoProps) {
-  // Height classes scaled for crisp, proportional and prominent display:
-  // - sm: mobile drawer / compact header (approx 48px - 54px)
-  // - md: main navigation bar (approx 56px on mobile, 68px on tablet, 80px - 88px on desktop)
-  // - lg: footer brand section (approx 76px on mobile, 96px on tablet, 120px - 130px on desktop)
-  // - xl: showcase / large presentations
-  const heightClass =
+  const iconClass =
     size === 'sm'
-      ? 'h-[44px] sm:h-[52px]'
+      ? 'h-7 w-7 sm:h-8 sm:w-8'
       : size === 'lg'
-      ? 'h-[76px] sm:h-[96px] md:h-[114px] lg:h-[130px]'
-      : size === 'xl'
-      ? 'h-[110px] sm:h-[140px] md:h-[170px]'
-      : 'h-[52px] sm:h-[64px] md:h-[76px] lg:h-[86px]';
+      ? 'h-10 w-10 sm:h-11 sm:w-11'
+      : 'h-8 w-8 sm:h-9 sm:w-9';
+
+  const textClass =
+    size === 'sm'
+      ? 'text-[15px] tracking-[0.22em]'
+      : size === 'lg'
+      ? 'text-xl sm:text-2xl tracking-[0.24em]'
+      : 'text-base sm:text-lg tracking-[0.24em]';
 
   return (
-    <div
-      id="brand-logo-raarchitex"
-      className={`inline-flex items-center select-none ${className}`}
-      title="RAARCHITEX | Architecture | Design | Engineering"
+    <span
+      className={`inline-flex items-center gap-2.5 sm:gap-3 select-none whitespace-nowrap shrink-0 ${className}`}
     >
       <img
-        src={mainLogo}
-        alt="RAARCHITEX | Architecture | Design | Engineering"
-        className={`${heightClass} w-auto max-w-[320px] sm:max-w-[400px] md:max-w-[480px] lg:max-w-[560px] object-contain transition-all duration-200 ${imgClassName}`}
+        src="/Tab-logo-cropped.png"
+        alt="RA"
+        className={`${iconClass} object-contain shrink-0`}
         loading="eager"
         decoding="async"
       />
-    </div>
+      <span
+        className={`h-5 sm:h-6 w-px shrink-0 ${
+          isDarkBackground ? 'bg-white/35' : 'bg-[#1a1a1a]/20'
+        }`}
+        aria-hidden="true"
+      />
+      <span
+        className={`font-sans font-semibold uppercase leading-none transition-colors duration-200 ${textClass} ${
+          isDarkBackground ? 'text-white' : 'text-[#111111]'
+        }`}
+      >
+        {SITE.brandName}
+      </span>
+    </span>
   );
 }
-
-
-
