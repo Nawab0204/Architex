@@ -1,12 +1,17 @@
 import React from 'react';
 import { Project } from '../types';
 import { Link } from '../context/NavigationContext';
+import { EditorialImage } from './EditorialImage';
 
 interface ProjectCardProps {
   project: Project;
+  aspectClass?: string;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  aspectClass = 'aspect-[16/10]',
+}: ProjectCardProps) {
   const isDrawing = project.heroType === 'vector-drawing';
 
   return (
@@ -16,43 +21,36 @@ export function ProjectCard({ project }: ProjectCardProps) {
     >
       <article className="space-y-4">
         <div
-          className={`relative overflow-hidden border border-[#dcd8cc] aspect-[16/10] transition-colors duration-200 group-hover:border-[#1a1a1a]/40 ${
-            isDrawing ? 'bg-white p-3 sm:p-4' : 'bg-[#e8e4da]'
+          className={`relative overflow-hidden border border-[#dcd8cc] ${aspectClass} transition-colors duration-300 group-hover:border-[#1a1a1a]/45 ${
+            isDrawing ? 'bg-white p-4 sm:p-6' : 'bg-[#e8e4da]'
           }`}
         >
-          <img
+          <EditorialImage
             src={project.image}
             alt={project.title}
             loading="lazy"
-            decoding="async"
-            className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+            className={`w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] ${
               isDrawing ? 'object-contain' : 'object-cover'
             }`}
           />
         </div>
 
         <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#736e65]">
-            <span className="font-mono tabular-nums">{project.projectNumber}</span>
-            <span aria-hidden="true">·</span>
-            <span>{project.category}</span>
-            <span aria-hidden="true">·</span>
-            <span className="tabular-nums">{project.year}</span>
-            {project.isOpenSource && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="text-[#1a1a1a] font-medium">Reference attribution</span>
-              </>
-            )}
-          </div>
-
-          <h3 className="font-serif text-2xl sm:text-[26px] font-normal text-[#1a1a1a] leading-snug group-hover:text-[#D01020] transition-colors">
+          <h3 className="font-serif text-2xl sm:text-[28px] font-normal text-[#1a1a1a] leading-snug tracking-[-0.01em] group-hover:text-[#D01020] transition-colors">
             {project.title}
           </h3>
 
-          <p className="text-sm text-[#5c5850] font-light leading-relaxed max-w-[60ch]">
-            {project.subtitle}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-[#736e65]">
+            <span>{project.location}</span>
+            <span aria-hidden="true" className="text-[#c5bfb1]">·</span>
+            <span>{project.status}</span>
+            {project.isOpenSource && (
+              <>
+                <span aria-hidden="true" className="text-[#c5bfb1]">·</span>
+                <span className="text-[#1a1a1a] font-medium">Attributed reference</span>
+              </>
+            )}
+          </div>
         </div>
       </article>
     </Link>

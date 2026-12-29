@@ -1,22 +1,26 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { Link } from '../context/NavigationContext';
+import { Link, useNavigation } from '../context/NavigationContext';
 import { SITE } from '../data/site';
 
 export function FloatingActions() {
+  const { currentPath } = useNavigation();
+  const pathname = (currentPath.split('?')[0].split('#')[0] || '/').replace(/\/+$/, '') || '/';
+  const isContactPage = pathname === '/contact';
+
   return (
     <div
-      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 pointer-events-none"
       aria-label="Quick contact actions"
     >
-      {/* 1. Compact circular WhatsApp button */}
+      {/* Compact circular WhatsApp button */}
       <a
         href={SITE.contact.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Message ARCHITEX on WhatsApp"
         title="Message on WhatsApp"
-        className="w-12 h-12 rounded-full bg-[#1b7a46] hover:bg-[#156439] text-white shadow-[0_10px_26px_rgba(0,0,0,0.24)] border border-white/15 flex items-center justify-center transition-all duration-300 ease-out hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D01020] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4f1ea]"
+        className="pointer-events-auto w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#1b7a46] hover:bg-[#156439] text-white shadow-[0_10px_24px_rgba(0,0,0,0.22)] border border-white/15 flex items-center justify-center transition-all duration-300 ease-out hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D01020] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4f1ea]"
       >
         <svg
           viewBox="0 0 24 24"
@@ -28,14 +32,16 @@ export function FloatingActions() {
         </svg>
       </a>
 
-      {/* 2. Separate Book your consultation button linking to /contact */}
-      <Link
-        href="/contact"
-        className="inline-flex items-center gap-2 px-4 sm:px-5 py-3 bg-[#D01020] hover:bg-[#b00d1b] text-white text-xs sm:text-sm font-medium tracking-[0.01em] shadow-[0_12px_28px_rgba(0,0,0,0.24)] border border-white/10 transition-all duration-300 ease-out hover:-translate-y-0.5 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a1a1a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4f1ea]"
-      >
-        <span>Book your consultation</span>
-        <ArrowRight className="w-4 h-4 shrink-0" />
-      </Link>
+      {/* Separate Book your consultation button linking to /contact (hidden on /contact itself) */}
+      {!isContactPage && (
+        <Link
+          href="/contact"
+          className="pointer-events-auto inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 bg-[#D01020] hover:bg-[#b00d1b] text-white text-xs sm:text-sm font-medium tracking-[0.01em] shadow-[0_12px_26px_rgba(0,0,0,0.22)] border border-white/10 transition-all duration-300 ease-out hover:-translate-y-0.5 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a1a1a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4f1ea]"
+        >
+          <span>Book your consultation</span>
+          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+        </Link>
+      )}
     </div>
   );
 }

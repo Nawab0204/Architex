@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 interface EditorialImageProps {
   src: string;
@@ -8,6 +8,7 @@ interface EditorialImageProps {
   loading?: 'eager' | 'lazy';
   decoding?: 'async' | 'sync' | 'auto';
   ariaHidden?: boolean;
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 const DEFAULT_FALLBACK = '/images/hero/hero-slide-1-contemporary-extension.jpg';
@@ -20,8 +21,13 @@ export function EditorialImage({
   loading = 'lazy',
   decoding = 'async',
   ariaHidden = false,
+  fetchPriority,
 }: EditorialImageProps) {
   const [currentSrc, setCurrentSrc] = useState(src);
+
+  useEffect(() => {
+    setCurrentSrc(src);
+  }, [src]);
 
   const handleError = () => {
     if (currentSrc !== fallbackSrc) {
@@ -36,6 +42,7 @@ export function EditorialImage({
       aria-hidden={ariaHidden || undefined}
       loading={loading}
       decoding={decoding}
+      fetchPriority={fetchPriority}
       onError={handleError}
       className={className}
     />

@@ -5,39 +5,51 @@ import { EditorialImage } from '../components/EditorialImage';
 import { ProjectCard } from '../components/ProjectCard';
 import { PROJECTS } from '../data/projects';
 import { ProjectCategory } from '../types';
+import { Link } from '../context/NavigationContext';
+import { ArrowRight } from 'lucide-react';
 
-const FILTER_CATEGORIES: ProjectCategory[] = [
+const ARCHIVE_CATEGORIES: ProjectCategory[] = [
   'All',
   'Residential',
   'Facade Study',
   'Civic & Landscape',
   'Infrastructure',
-  'Open-Source Study',
 ];
 
 export function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
 
-  const filteredProjects = useMemo(() => {
-    if (activeCategory === 'All') return PROJECTS;
-    return PROJECTS.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+  const architexProjects = useMemo(
+    () => PROJECTS.filter((p) => !p.isOpenSource),
+    []
+  );
+
+  const referenceStudies = useMemo(
+    () => PROJECTS.filter((p) => p.isOpenSource),
+    []
+  );
+
+  const filteredArchive = useMemo(() => {
+    if (activeCategory === 'All') return architexProjects;
+    return architexProjects.filter((p) => p.category === activeCategory);
+  }, [activeCategory, architexProjects]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f4f1ea] text-[#1a1a1a]">
       <Header isTransparentInitially={true} />
 
       <main className="flex-1">
-        {/* Full-bleed atmospheric projects header */}
-        <section className="relative min-h-[48vh] sm:min-h-[54vh] flex items-end overflow-hidden bg-[#141413]">
+        {/* Featured hero header */}
+        <section className="relative min-h-[48vh] sm:min-h-[56vh] flex items-end overflow-hidden bg-[#141413]">
           <EditorialImage
             src="/images/pexels/pexels-twilight-residence.jpg"
             alt="Contemporary stone and cedar residential elevation at dusk"
             loading="eager"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.62]"
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.66]"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/45 to-black/38 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-black/78 via-black/38 to-black/32 pointer-events-none"
             aria-hidden="true"
           />
 
@@ -46,20 +58,21 @@ export function ProjectsPage() {
               <h1 className="font-serif text-[clamp(2.6rem,5.5vw,4.75rem)] font-normal text-white leading-[1.05] tracking-[-0.02em]">
                 Projects
               </h1>
-              <p className="text-base sm:text-lg text-white/88 font-light leading-relaxed max-w-[52ch]">
-                ARCHITEX archive drawings alongside two attributed open-source reference studies.
+              <p className="text-base sm:text-lg text-white/90 font-light leading-relaxed max-w-[52ch]">
+                Archive drawings, concept studies and technical packages prepared by ARCHITEX.
               </p>
             </div>
           </div>
         </section>
 
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-20 sm:pb-28">
+        {/* ARCHITEX archive section */}
+        <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20 space-y-12">
           <div
-            className="flex flex-wrap items-center gap-2 py-8 border-b border-[#dcd8cc]"
+            className="flex flex-wrap items-center gap-2 pb-8 border-b border-[#dcd8cc]"
             role="tablist"
-            aria-label="Filter projects by category"
+            aria-label="Filter ARCHITEX archive projects by category"
           >
-            {FILTER_CATEGORIES.map((category) => {
+            {ARCHIVE_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
               return (
                 <button
@@ -80,14 +93,60 @@ export function ProjectsPage() {
             })}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-14 sm:gap-y-16 pt-12">
-            {filteredProjects.map((project) => (
-              <div key={project.id}>
-                <ProjectCard project={project} />
-              </div>
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 lg:gap-x-12 gap-y-14 sm:gap-y-16 items-start">
+            {filteredArchive.map((project, idx) => {
+              const isWide =
+                filteredArchive.length > 2
+                  ? idx % 4 === 0 || idx % 4 === 3
+                  : filteredArchive.length === 1;
+              return (
+                <div
+                  key={project.id}
+                  className={isWide ? 'lg:col-span-7' : 'lg:col-span-5 lg:pt-8'}
+                >
+                  <ProjectCard
+                    project={project}
+                    aspectClass={isWide ? 'aspect-[16/10]' : 'aspect-[4/3]'}
+                  />
+                </div>
+              );
+            })}
           </div>
-        </div>
+        </section>
+
+        {/* Visually separate Open-Source Reference Studies section */}
+        <section className="bg-[#ebe6da] border-t border-[#dcd8cc]">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24 space-y-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#d4cebf]">
+              <div className="space-y-2.5 max-w-2xl">
+                <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#736e65]">
+                  External research · Not ARCHITEX commissions
+                </p>
+                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1a1a1a] tracking-[-0.02em]">
+                  Open-source reference studies
+                </h2>
+                <p className="text-sm text-[#5c5850] font-light leading-relaxed max-w-[60ch]">
+                  Two publicly released housing systems included purely for design research and client discussion. Each study retains full attribution to its original authors.
+                </p>
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#1a1a1a] hover:text-[#D01020] transition-colors whitespace-nowrap shrink-0 underline underline-offset-4 decoration-[#c5bfb1] hover:decoration-[#D01020]"
+              >
+                <span>Discuss your project</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+              {referenceStudies.map((study) => (
+                <div key={study.id}>
+                  <ProjectCard project={study} aspectClass="aspect-[16/10]" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer />

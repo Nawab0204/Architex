@@ -12,15 +12,16 @@ export function ContactPage() {
 
       <main className="flex-1">
         {/* Full-bleed contact banner */}
-        <section className="relative min-h-[46vh] sm:min-h-[52vh] flex items-end overflow-hidden bg-[#141413]">
+        <section className="relative min-h-[44vh] sm:min-h-[50vh] flex items-end overflow-hidden bg-[#141413]">
           <EditorialImage
             src="/images/pexels/pexels-studio-lounge.jpg"
             alt="ARCHITEX consultation studio environment with exposed concrete and timber shelving"
             loading="eager"
+            fetchPriority="high"
             className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.62]"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/45 to-black/38 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-black/78 via-black/40 to-black/32 pointer-events-none"
             aria-hidden="true"
           />
 
@@ -29,20 +30,20 @@ export function ContactPage() {
               <h1 className="font-serif text-[clamp(2.6rem,5.5vw,4.75rem)] font-normal text-white leading-[1.05] tracking-[-0.02em]">
                 Contact
               </h1>
-              <p className="text-base sm:text-lg text-white/88 font-light leading-relaxed max-w-[50ch]">
+              <p className="text-base sm:text-lg text-white/90 font-light leading-relaxed max-w-[50ch]">
                 Share a brief outline of your property and plans to arrange your consultation.
               </p>
             </div>
           </div>
         </section>
 
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 pb-28 sm:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-5 space-y-8">
               <div className="overflow-hidden border border-[#dcd8cc] bg-[#e8e4da] aspect-[16/10]">
                 <EditorialImage
-                  src="/images/pexels/pexels-drafting-detail.jpg"
-                  alt="Architect sketching wall section detail on paper"
+                  src="/images/pexels/pexels-floor-plan-desk.jpg"
+                  alt="Residential floor plan drawing sheet laid out on a timber studio desk"
                   className="w-full h-full object-cover"
                 />
               </div>

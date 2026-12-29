@@ -13,15 +13,16 @@ export function ServicesPage() {
 
       <main className="flex-1">
         {/* Full-bleed atmospheric services banner */}
-        <section className="relative min-h-[58vh] sm:min-h-[64vh] flex items-end overflow-hidden bg-[#141413]">
+        <section className="relative min-h-[54vh] sm:min-h-[62vh] flex items-end overflow-hidden bg-[#141413]">
           <EditorialImage
             src="/images/pexels/pexels-hillside-stone.jpg"
             alt="Contemporary stone and glass residential house in morning daylight"
             loading="eager"
+            fetchPriority="high"
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/42 to-black/32 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-black/78 via-black/38 to-black/30 pointer-events-none"
             aria-hidden="true"
           />
 
@@ -32,7 +33,7 @@ export function ServicesPage() {
                   Services
                 </h1>
                 <p className="text-base sm:text-xl text-white/90 font-light leading-relaxed max-w-[50ch]">
-                  Three focused stages taking UK homeowners from early concepts through planning and technical drawings.
+                  Three focused stages supporting UK homeowners from early concepts through planning and technical drawings.
                 </p>
               </div>
               <Link
@@ -57,21 +58,21 @@ export function ServicesPage() {
               <div className={`lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
                 <Link href={`/services/${service.slug}`} className="group block">
                   {service.isDrawing ? (
-                    <div className="bg-white border border-[#dcd8cc] aspect-[16/10] p-4 sm:p-8 flex items-center justify-center overflow-hidden">
+                    <div className="bg-white border border-[#dcd8cc] aspect-[16/10] p-4 sm:p-8 flex items-center justify-center overflow-hidden transition-colors group-hover:border-[#1a1a1a]/40">
                       <EditorialImage
                         src={service.image}
                         alt={service.imageAlt}
                         loading={idx === 0 ? 'eager' : 'lazy'}
-                        className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                        className="w-full h-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                       />
                     </div>
                   ) : (
-                    <div className="bg-[#e8e4da] border border-[#dcd8cc] aspect-[16/10] overflow-hidden">
+                    <div className="bg-[#e8e4da] border border-[#dcd8cc] aspect-[16/10] overflow-hidden transition-colors group-hover:border-[#1a1a1a]/40">
                       <EditorialImage
                         src={service.image}
                         alt={service.imageAlt}
                         loading={idx === 0 ? 'eager' : 'lazy'}
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                       />
                     </div>
                   )}
@@ -83,10 +84,7 @@ export function ServicesPage() {
                   idx % 2 === 1 ? 'lg:order-1' : ''
                 }`}
               >
-                <span className="font-mono text-xs tabular-nums text-[#736e65] block">
-                  0{idx + 1}
-                </span>
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.02em] leading-[1.1] text-[#1a1a1a]">
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal tracking-[-0.02em] leading-[1.08] text-[#1a1a1a]">
                   <Link
                     href={`/services/${service.slug}`}
                     className="hover:text-[#D01020] transition-colors"
@@ -100,7 +98,7 @@ export function ServicesPage() {
                 <div className="pt-1">
                   <Link
                     href={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-medium text-[#1a1a1a] hover:text-[#D01020] transition-colors underline underline-offset-4 decoration-[#dcd8cc] hover:decoration-[#D01020] whitespace-nowrap"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-[#1a1a1a] hover:text-[#D01020] transition-colors underline underline-offset-4 decoration-[#c8c2b4] hover:decoration-[#D01020] whitespace-nowrap"
                   >
                     <span>Explore {service.title}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -111,16 +109,15 @@ export function ServicesPage() {
           ))}
         </div>
 
-        {/* Full-bleed closing invitation */}
+        {/* Closing invitation */}
         <section className="relative overflow-hidden bg-[#141413] text-white">
           <EditorialImage
             src="/images/pexels/pexels-garden-residence.jpg"
-            alt=""
-            ariaHidden={true}
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.28] pointer-events-none select-none"
+            alt="Contemporary stone and timber residence overlooking landscaped garden"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.30] pointer-events-none select-none"
           />
           <div
-            className="absolute inset-0 bg-[#141413]/75 pointer-events-none"
+            className="absolute inset-0 bg-[#141413]/72 pointer-events-none"
             aria-hidden="true"
           />
           <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 flex flex-col sm:flex-row sm:items-center justify-between gap-6">

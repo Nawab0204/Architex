@@ -140,22 +140,32 @@ export function MobileMenu({ isOpen, onClose, currentPath }: MobileMenuProps) {
           })}
         </nav>
 
-        <div className="pt-8 border-t border-[#dcd8cc] space-y-2 text-sm text-[#5c5850]">
-          <a
-            href={`mailto:${SITE.contact.email}`}
-            className="block text-[#1a1a1a] hover:text-[#D01020] transition-colors"
+        <div className="pt-8 space-y-6">
+          <Link
+            href="/contact"
+            onClick={onClose}
+            className="block w-full text-center px-5 py-3.5 bg-[#D01020] hover:bg-[#b00d1b] text-white text-sm font-medium transition-colors"
           >
-            {SITE.contact.email}
-          </a>
-          <a
-            href={SITE.contact.phoneHref}
-            className="block text-[#1a1a1a] hover:text-[#D01020] transition-colors tabular-nums"
-          >
-            {SITE.contact.phoneDisplay}
-          </a>
-          <p className="text-xs text-[#736e65] pt-2">
-            {SITE.contact.addressLine1}, {SITE.contact.addressLine2}
-          </p>
+            Book your consultation
+          </Link>
+
+          <div className="pt-6 border-t border-[#dcd8cc] space-y-2 text-sm text-[#5c5850]">
+            <a
+              href={`mailto:${SITE.contact.email}`}
+              className="block text-[#1a1a1a] hover:text-[#D01020] transition-colors"
+            >
+              {SITE.contact.email}
+            </a>
+            <a
+              href={SITE.contact.phoneHref}
+              className="block text-[#1a1a1a] hover:text-[#D01020] transition-colors tabular-nums"
+            >
+              {SITE.contact.phoneDisplay}
+            </a>
+            <p className="text-xs text-[#736e65] pt-2">
+              {SITE.contact.addressLine1}, {SITE.contact.addressLine2}
+            </p>
+          </div>
         </div>
       </div>
     </div>
