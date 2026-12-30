@@ -86,7 +86,7 @@ export function HomePage() {
       <Header isTransparentInitially={true} />
 
       <main className="flex-1">
-        {/* Section A — Cinematic hero */}
+        {/* Section A: Cinematic hero */}
         <section className="relative min-h-[86svh] sm:min-h-[92svh] flex items-end overflow-hidden bg-[#141413]">
           {HERO_SLIDES.map((slide, idx) => {
             if (!loadedSlides.has(idx)) return null;
@@ -173,7 +173,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Section B — Three core services */}
+        {/* Section B: Three core services */}
         <section className="bg-[#f4f1ea] border-b border-[#dcd8cc]">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28 lg:py-32 space-y-14 sm:space-y-16">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
@@ -237,14 +237,14 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Section C — Compact architectural film (click to play) */}
+        {/* Section C: Compact architectural film (click to play) */}
         <section className="bg-[#ebe6da] border-b border-[#dcd8cc]">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
             <StudioFilm />
           </div>
         </section>
 
-        {/* Section D — Selected archive (editorial asymmetry) */}
+        {/* Section D: Selected archive (editorial asymmetry) */}
         <section className="bg-white border-b border-[#dcd8cc]">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28 lg:py-32 space-y-14 sm:space-y-16">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
@@ -296,7 +296,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Section E — Introduction to the studio (split-screen) */}
+        {/* Section E: Introduction to the studio (split-screen) */}
         <section className="bg-[#f4f1ea] border-b border-[#dcd8cc]">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28 lg:py-32">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
@@ -315,14 +315,14 @@ export function HomePage() {
                   The studio
                 </p>
                 <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1a1a1a] tracking-[-0.02em] leading-[1.08] text-balance">
-                  Calm residential design grounded in clear drawings.
+                  Residential design backed by clear drawings.
                 </h2>
                 <div className="space-y-4 text-sm sm:text-base text-[#5c5850] font-light leading-[1.7]">
                   <p>
-                    Working from Birmingham across the UK, ARCHITEX helps homeowners turn ideas for extensions, loft conversions and renovations into practical, light-filled spaces.
+                    Based in Birmingham and working across the UK, ARCHITEX helps homeowners plan extensions, loft conversions and home renovations that make better use of space and daylight.
                   </p>
                   <p>
-                    Every stage stays straightforward: honest advice on what is feasible, considered layouts and clear information ready for planning and technical coordination.
+                    We keep each stage direct: realistic advice on feasibility, sensible layouts and clear drawings ready for planning and Building Regulations.
                   </p>
                 </div>
                 <div className="pt-2">
@@ -339,7 +339,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Section F — Consultation */}
+        {/* Section F: Consultation */}
         <section className="relative overflow-hidden bg-[#141413] text-white">
           <EditorialImage
             src="/images/pexels/pexels-twilight-residence.jpg"

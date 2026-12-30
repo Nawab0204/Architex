@@ -24,6 +24,8 @@ export function ProjectDrawingsViewer({ drawings, projectTitle }: ProjectDrawing
   const [isDragging, setIsDragging] = useState(false);
   const dragStartRef = useRef({ x: 0, y: 0 });
   const panStartRef = useRef({ x: 0, y: 0 });
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setActiveDrawingIndex(0);
@@ -48,6 +50,9 @@ export function ProjectDrawingsViewer({ drawings, projectTitle }: ProjectDrawing
 
   useEffect(() => {
     if (!isFullscreen) return;
+
+    returnFocusRef.current = document.activeElement as HTMLElement | null;
+    window.setTimeout(() => closeButtonRef.current?.focus(), 0);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -76,6 +81,7 @@ export function ProjectDrawingsViewer({ drawings, projectTitle }: ProjectDrawing
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
+      returnFocusRef.current?.focus?.();
     };
   }, [isFullscreen, drawings.length]);
 
@@ -260,6 +266,7 @@ export function ProjectDrawingsViewer({ drawings, projectTitle }: ProjectDrawing
               )}
 
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={() => {
                   setIsFullscreen(false);
@@ -268,7 +275,7 @@ export function ProjectDrawingsViewer({ drawings, projectTitle }: ProjectDrawing
                 className="p-2 bg-white/10 hover:bg-[#D01020] text-white transition-colors cursor-pointer"
                 aria-label="Close drawing viewer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
           </div>

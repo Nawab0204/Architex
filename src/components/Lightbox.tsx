@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X, ArrowLeft, ArrowRight, ZoomIn, ZoomOut, RotateCcw, Maximize2 } from 'lucide-react';
+import { X, ArrowLeft, ArrowRight, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
 
 interface LightboxItem {
   source: string;
@@ -24,7 +24,7 @@ export function Lightbox({
   isOpen,
   onClose,
   onNavigate,
-  title = 'Architectural Render / Drawing',
+  title = 'Project plate',
   scaleBadge,
 }: LightboxProps) {
   const [zoomLevel, setZoomLevel] = useState(1);
@@ -33,8 +33,9 @@ export function Lightbox({
   const dragStartRef = useRef({ x: 0, y: 0 });
   const panStartRef = useRef({ x: 0, y: 0 });
   const touchStartX = useRef<number | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
-  // Normalize image data
   const currentItem = images[currentIndex];
   const currentSrc = typeof currentItem === 'string' ? currentItem : currentItem?.source;
   const currentCaption = typeof currentItem === 'object' ? currentItem?.caption : undefined;
@@ -50,6 +51,9 @@ export function Lightbox({
 
   useEffect(() => {
     if (!isOpen) return;
+
+    returnFocusRef.current = document.activeElement as HTMLElement | null;
+    window.setTimeout(() => closeButtonRef.current?.focus(), 0);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -73,6 +77,7 @@ export function Lightbox({
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
+      returnFocusRef.current?.focus?.();
     };
   }, [isOpen, currentIndex, images.length, onClose, onNavigate]);
 
@@ -87,11 +92,9 @@ export function Lightbox({
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!isDragging) return;
-    const dx = e.clientX - dragStartRef.current.x;
-    const dy = e.clientY - dragStartRef.current.y;
     setPanPosition({
-      x: panStartRef.current.x + dx,
-      y: panStartRef.current.y + dy,
+      x: panStartRef.current.x + (e.clientX - dragStartRef.current.x),
+      y: panStartRef.current.y + (e.clientY - dragStartRef.current.y),
     });
   };
 
@@ -104,7 +107,7 @@ export function Lightbox({
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (!touchStartX.current) return;
+    if (touchStartX.current === null) return;
     const distance = touchStartX.current - e.changedTouches[0].clientX;
     if (Math.abs(distance) > 50 && zoomLevel <= 1) {
       if (distance > 0) {
@@ -119,76 +122,80 @@ export function Lightbox({
   return (
     <div
       id="gallery-lightbox-modal"
-      className="fixed inset-0 z-50 bg-[#111111]/98 backdrop-blur-md flex flex-col p-4 sm:p-6 select-none animate-fade-in"
+      className="fixed inset-0 z-50 bg-[#141413]/96 backdrop-blur-md flex flex-col p-4 sm:p-6 select-none"
       role="dialog"
       aria-modal="true"
+      aria-label={`${title} image viewer`}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Top Header Controls */}
-      <div className="flex items-center justify-between text-[#FBFBF9] pb-3.5 border-b border-white/15">
-        <div>
+      {/* Top header controls */}
+      <div className="flex items-center justify-between gap-4 text-[#f4f1ea] pb-3.5 border-b border-white/15">
+        <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono text-white/60 uppercase tracking-[0.2em] block">
+            <span className="text-[11px] text-white/70 uppercase tracking-[0.12em] truncate">
               {title}
             </span>
             {scaleBadge && (
-              <span className="bg-white/10 text-white px-2 py-0.5 text-[9px] font-mono border border-white/20">
+              <span className="bg-white/10 text-white px-2 py-0.5 text-[10px] font-mono border border-white/20 shrink-0">
                 {scaleBadge}
               </span>
             )}
           </div>
-          <span className="text-xs text-white/80 font-mono">
+          <span className="text-xs text-white/80 font-mono tabular-nums">
             Plate {currentIndex + 1} of {images.length}
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
-          {/* Zoom controls */}
-          <div className="flex items-center border border-white/20 bg-white/5 rounded">
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center border border-white/20 bg-white/5">
             <button
               type="button"
               onClick={() => setZoomLevel((z) => Math.max(z - 0.25, 0.75))}
-              className="p-2 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
-              title="Zoom Out (-)"
+              className="p-2 text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              aria-label="Zoom out"
+              title="Zoom out (-)"
             >
-              <ZoomOut className="w-4 h-4" />
+              <ZoomOut className="w-4 h-4" aria-hidden="true" />
             </button>
-            <span className="px-2 text-xs font-mono text-white/90">
+            <span className="px-2 text-xs font-mono tabular-nums text-white/90 min-w-[3.25rem] text-center">
               {Math.round(zoomLevel * 100)}%
             </span>
             <button
               type="button"
               onClick={() => setZoomLevel((z) => Math.min(z + 0.25, 4))}
-              className="p-2 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
-              title="Zoom In (+)"
+              className="p-2 text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              aria-label="Zoom in"
+              title="Zoom in (+)"
             >
-              <ZoomIn className="w-4 h-4" />
+              <ZoomIn className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
 
           <button
             type="button"
             onClick={handleReset}
-            className="p-2 border border-white/20 bg-white/5 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
-            title="Reset Zoom (0)"
+            className="p-2 border border-white/20 bg-white/5 text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label="Reset zoom"
+            title="Reset zoom (0)"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-4 h-4" aria-hidden="true" />
           </button>
 
           <button
+            ref={closeButtonRef}
             id="close-lightbox-btn"
             type="button"
             onClick={onClose}
-            className="p-2 bg-white/10 hover:bg-red-600 text-white ml-2 transition-colors cursor-pointer"
-            aria-label="Close Lightbox"
+            className="p-2 bg-white/10 hover:bg-[#D01020] text-white ml-1 transition-colors cursor-pointer"
+            aria-label="Close image viewer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      {/* Main Image Stage */}
+      {/* Main image stage */}
       <div
         className={`flex-1 relative flex items-center justify-center py-4 overflow-hidden ${
           zoomLevel > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-default'
@@ -213,35 +220,34 @@ export function Lightbox({
           />
         </div>
 
-        {/* Floating Arrows */}
         {images.length > 1 && (
           <>
             <button
               id="lightbox-prev-btn"
               type="button"
               onClick={() => onNavigate((currentIndex - 1 + images.length) % images.length)}
-              className="absolute left-3 sm:left-6 p-3 bg-black/60 hover:bg-black text-white border border-white/20 transition-all cursor-pointer"
-              aria-label="Previous Image"
+              className="absolute left-3 sm:left-6 p-3 bg-[#141413]/75 hover:bg-[#141413] text-white border border-white/20 transition-colors cursor-pointer"
+              aria-label="Previous plate"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-5 h-5" aria-hidden="true" />
             </button>
             <button
               id="lightbox-next-btn"
               type="button"
               onClick={() => onNavigate((currentIndex + 1) % images.length)}
-              className="absolute right-3 sm:right-6 p-3 bg-black/60 hover:bg-black text-white border border-white/20 transition-all cursor-pointer"
-              aria-label="Next Image"
+              className="absolute right-3 sm:right-6 p-3 bg-[#141413]/75 hover:bg-[#141413] text-white border border-white/20 transition-colors cursor-pointer"
+              aria-label="Next plate"
             >
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </button>
           </>
         )}
       </div>
 
-      {/* Bottom Caption and Thumbnail Rail */}
-      <div className="pt-3 border-t border-white/15 space-y-2">
+      {/* Bottom caption and thumbnail rail */}
+      <div className="pt-3 border-t border-white/15 space-y-2.5">
         {currentCaption && (
-          <p className="text-center text-xs font-mono text-white/80 max-w-2xl mx-auto truncate">
+          <p className="text-center text-xs sm:text-sm font-light text-white/85 max-w-2xl mx-auto">
             {currentCaption}
           </p>
         )}
@@ -250,17 +256,21 @@ export function Lightbox({
           <div className="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-1">
             {images.map((item, idx) => {
               const src = typeof item === 'string' ? item : item.source;
+              const isCurrent = idx === currentIndex;
               return (
                 <button
-                  key={idx}
+                  key={`${src}-${idx}`}
+                  type="button"
                   onClick={() => onNavigate(idx)}
+                  aria-label={`View plate ${idx + 1} of ${images.length}`}
+                  aria-current={isCurrent ? 'true' : undefined}
                   className={`w-14 h-10 shrink-0 overflow-hidden border transition-all cursor-pointer ${
-                    idx === currentIndex
-                      ? 'border-[#FBFBF9] scale-105 ring-1 ring-white'
+                    isCurrent
+                      ? 'border-[#f4f1ea] opacity-100 ring-1 ring-[#f4f1ea]'
                       : 'border-white/20 opacity-50 hover:opacity-100'
                   }`}
                 >
-                  <img src={src} alt="" className="w-full h-full object-cover" />
+                  <img src={src} alt="" aria-hidden="true" className="w-full h-full object-cover" />
                 </button>
               );
             })}

@@ -8,9 +8,9 @@ export const SERVICES: Service[] = [
     shortDescription:
       'Extensions, renovations and daylight-led layouts shaped around everyday living.',
     intro:
-      'Thoughtful design for the way you live. We help you explore ideas for extensions and renovations, creating practical, welcoming spaces that feel at home.',
+      'Practical residential design for extensions, loft conversions and renovations, planned around daylight and how you use your home.',
     body: [
-      'Every home works differently. We start with how you use each room and shape clear layouts centred on daylight, calm proportion and honest materials.',
+      'Every house works differently. We start with how you use each room and draw clear layouts built around natural light, sensible proportions and durable materials.',
       'Where helpful, we can also include simple 3D visualisation so you can review how a proposal feels before drawings move forward.',
     ],
     focusAreas: [

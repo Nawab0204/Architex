@@ -2,6 +2,9 @@ import React from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { EditorialImage } from '../components/EditorialImage';
+import { ArchitectureDesignPage } from './ArchitectureDesignPage';
+import { PlanningPermissionsPage } from './PlanningPermissionsPage';
+import { TechnicalDesignPage } from './TechnicalDesignPage';
 import { Link } from '../context/NavigationContext';
 import { SERVICES } from '../data/services';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
@@ -11,6 +14,16 @@ interface ServiceDetailPageProps {
 }
 
 export function ServiceDetailPage({ slug }: ServiceDetailPageProps) {
+  if (slug === 'architecture-and-design') {
+    return <ArchitectureDesignPage />;
+  }
+  if (slug === 'planning-and-permissions') {
+    return <PlanningPermissionsPage />;
+  }
+  if (slug === 'technical-design') {
+    return <TechnicalDesignPage />;
+  }
+
   const service = SERVICES.find((item) => item.slug === slug);
 
   if (!service) {

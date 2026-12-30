@@ -504,7 +504,7 @@ export const PROJECTS: Project[] = [
     slug: 'wikihouse-skylark-open-source-study',
     projectNumber: '05',
     title: 'WikiHouse Skylark System',
-    subtitle: 'Open-source reference study — modular timber housing system (CC BY-SA 4.0)',
+    subtitle: 'Open-source reference study: modular timber housing system (CC BY-SA 4.0)',
     category: 'Open-Source Study',
     location: 'Open-Source System, United Kingdom',
     country: 'United Kingdom',
@@ -513,7 +513,7 @@ export const PROJECTS: Project[] = [
     clientType: 'Open Systems Lab (Attribution)',
     area: 'Modular up to 3 storeys',
     isOpenSource: true,
-    sourceAttribution: 'Open Systems Lab — WikiHouse Skylark',
+    sourceAttribution: 'Open Systems Lab: WikiHouse Skylark',
     licence: 'Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)',
     sourceUrl: 'https://www.wikihouse.cc/',
     imageDisclaimer:
@@ -563,7 +563,7 @@ export const PROJECTS: Project[] = [
       Licence: 'CC BY-SA 4.0',
       'Building Scale': 'Residential & small buildings up to 3 storeys',
       'Fire Rating': 'Up to REI 90 walls / 60 min floors (lined)',
-      'Attribution Note': 'Reference study — not an ARCHITEX commission',
+      'Attribution Note': 'Reference study, not an ARCHITEX commission',
     },
     specifications: {
       area: 'Configurable modular bays',
@@ -576,12 +576,12 @@ export const PROJECTS: Project[] = [
     gallery: [
       {
         source: '/projects/images/wikihouse-skylark-exterior.jpg',
-        caption: 'Illustrative exterior study of a modular birch-ply and dark cedar gabled timber house.',
+        caption: '',
         type: 'render',
       },
       {
         source: '/projects/images/wikihouse-skylark-interior.jpg',
-        caption: 'Illustrative interior study highlighting exposed pale spruce cassette ceilings and natural daylight.',
+        caption: '',
         type: 'render',
       },
     ],
@@ -594,7 +594,7 @@ export const PROJECTS: Project[] = [
     slug: 'villa-verde-incremental-housing-study',
     projectNumber: '06',
     title: 'Villa Verde Incremental Housing',
-    subtitle: 'Open-source reference study — adaptable residential frame (ELEMENTAL)',
+    subtitle: 'Open-source reference study: adaptable residential frame (ELEMENTAL)',
     category: 'Open-Source Study',
     location: 'Constitución, Chile (Reference)',
     country: 'Chile',
@@ -603,7 +603,7 @@ export const PROJECTS: Project[] = [
     clientType: 'ELEMENTAL Open-Source Archive',
     area: '57 m² initial · 85 m² expanded',
     isOpenSource: true,
-    sourceAttribution: 'ELEMENTAL (Alejandro Aravena) — The ABC of Incremental Housing',
+    sourceAttribution: 'ELEMENTAL (Alejandro Aravena): The ABC of Incremental Housing',
     licence: 'Publicly released open-source CAD drawings for study and adaptation',
     sourceUrl: 'https://www.elementalchile.cl/',
     imageDisclaimer:
@@ -620,7 +620,7 @@ export const PROJECTS: Project[] = [
     approach:
       'Each two-storey terraced unit is built with a finished core (~57 m²) containing structure, roof, stairs, bathroom and kitchen, paired beside a pre-framed open bay beneath a continuous roofline. Over time households enclose that reserved volume to reach ~85 m² without altering party walls or roofs.',
     outcome:
-      'By publishing the drawings as open-source public knowledge, ELEMENTAL created an enduring architectural precedent for phased extensions, compact footprint planning and calm terraced street rhythm—directly relevant to homeowners considering future-proof extensions.',
+      'By publishing the drawings as open-source public knowledge, ELEMENTAL created a lasting precedent for phased extensions, compact footprint planning and ordered terraced street rhythm. It remains directly relevant to homeowners considering phased extensions.',
     keyHighlights: [
       { label: 'Initial unit', value: '~57 m²' },
       { label: 'Expanded unit', value: '~85 m²' },
@@ -653,7 +653,7 @@ export const PROJECTS: Project[] = [
       'Built / Released': '2013 completed · 2016 open-source CAD release',
       Units: '484 incremental homes',
       Licence: 'Open-source public CAD download (attribution)',
-      'Attribution Note': 'Reference study — not an ARCHITEX commission',
+      'Attribution Note': 'Reference study, not an ARCHITEX commission',
     },
     specifications: {
       area: '57 m² initial expanding to 85 m²',
@@ -666,12 +666,12 @@ export const PROJECTS: Project[] = [
     gallery: [
       {
         source: '/projects/images/villa-verde-exterior.jpg',
-        caption: 'Illustrative street study contrasting enclosed pale-render bays with open-lattice timber frames.',
+        caption: '',
         type: 'render',
       },
       {
         source: '/projects/images/villa-verde-interior.jpg',
-        caption: 'Illustrative interior study of a bright, compact timber-framed living room and planted rear patio.',
+        caption: '',
         type: 'render',
       },
     ],

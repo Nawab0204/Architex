@@ -33,17 +33,14 @@ const CRAFT_STRIP = [
   {
     src: '/images/pexels/pexels-cedar-detail.jpg',
     alt: 'Dark zinc fascia meeting warm horizontal cedar cladding and glass balustrade',
-    caption: 'Material junctions and envelope proportion',
   },
   {
     src: '/images/pexels/pexels-cad-screen.jpg',
     alt: 'Technical CAD drawing displayed on a studio monitor',
-    caption: 'Digital drafting and coordinated sheets',
   },
   {
     src: '/images/pexels/pexels-concrete-craft.jpg',
     alt: 'Finishing fresh concrete ground slab on a residential site',
-    caption: 'Practical detailing suited to real construction',
   },
 ];
 
@@ -87,10 +84,10 @@ export function StudioPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-[-0.02em] leading-[1.08]">
-                Measured, calm and personal.
+                Direct, practical and personal.
               </h2>
               <p className="text-sm sm:text-base text-[#5c5850] font-light leading-[1.7] max-w-[46ch]">
-                Working from Birmingham across the UK, ARCHITEX brings residential design, planning understanding and technical drawings together under one roof.
+                Working from Birmingham across the UK, ARCHITEX handles residential design, planning applications and technical drawings under one roof.
               </p>
               <div className="pt-2">
                 <Link
@@ -104,44 +101,29 @@ export function StudioPage() {
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-6">
-              <figure className="sm:col-span-12 space-y-2.5">
-                <div className="overflow-hidden border border-[#dcd8cc] bg-[#e8e4da] aspect-[16/10]">
-                  <EditorialImage
-                    src="/images/pexels/pexels-drafting-detail.jpg"
-                    alt="Architect sketching wall section construction details by hand with black fineliner"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <figcaption className="text-xs text-[#736e65] font-light">
-                  Early hand sketches test proportion, junctions and daylight before formal CAD sheets begin.
-                </figcaption>
-              </figure>
+              <div className="sm:col-span-12 overflow-hidden border border-[#dcd8cc] bg-[#e8e4da] aspect-[16/10]">
+                <EditorialImage
+                  src="/images/pexels/pexels-drafting-detail.jpg"
+                  alt="Architect sketching wall section construction details by hand with black fineliner"
+                  className="w-full h-full object-cover"
+                />
+              </div>
 
-              <figure className="sm:col-span-7 space-y-2.5">
-                <div className="overflow-hidden border border-[#dcd8cc] bg-[#e8e4da] aspect-[4/3]">
-                  <EditorialImage
-                    src="/images/pexels/pexels-timber-stair-living.jpg"
-                    alt="Open-plan living room featuring a sculptural floating timber staircase"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <figcaption className="text-xs text-[#736e65] font-light">
-                  Daylit interiors shaped around daily circulation.
-                </figcaption>
-              </figure>
+              <div className="sm:col-span-7 overflow-hidden border border-[#dcd8cc] bg-[#e8e4da] aspect-[4/3]">
+                <EditorialImage
+                  src="/images/pexels/pexels-timber-stair-living.jpg"
+                  alt="Open-plan living room featuring a sculptural floating timber staircase"
+                  className="w-full h-full object-cover"
+                />
+              </div>
 
-              <figure className="sm:col-span-5 space-y-2.5">
-                <div className="overflow-hidden border border-[#dcd8cc] bg-[#e8e4da] aspect-[4/3] sm:aspect-auto sm:h-full">
-                  <EditorialImage
-                    src="/images/pexels/pexels-floor-plan-desk.jpg"
-                    alt="Residential floor plan drawing sheet with tape measure on timber studio desk"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <figcaption className="text-xs text-[#736e65] font-light">
-                  Drawings grounded in measured space.
-                </figcaption>
-              </figure>
+              <div className="sm:col-span-5 overflow-hidden border border-[#dcd8cc] bg-[#e8e4da] aspect-[4/3] sm:aspect-auto sm:h-full">
+                <EditorialImage
+                  src="/images/pexels/pexels-floor-plan-desk.jpg"
+                  alt="Residential floor plan drawing sheet with tape measure on timber studio desk"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -160,18 +142,13 @@ export function StudioPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
               {CRAFT_STRIP.map((item) => (
-                <figure key={item.src} className="space-y-3">
-                  <div className="overflow-hidden border border-white/15 bg-[#222220] aspect-[4/3]">
-                    <EditorialImage
-                      src={item.src}
-                      alt={item.alt}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
-                    />
-                  </div>
-                  <figcaption className="text-sm text-[#d6d2c8] font-light">
-                    {item.caption}
-                  </figcaption>
-                </figure>
+                <div key={item.src} className="overflow-hidden border border-white/15 bg-[#222220] aspect-[4/3]">
+                  <EditorialImage
+                    src={item.src}
+                    alt={item.alt}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+                  />
+                </div>
               ))}
             </div>
           </div>

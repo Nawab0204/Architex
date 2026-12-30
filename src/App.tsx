@@ -81,54 +81,54 @@ function Router() {
   // Synchronise document title and meta description per route
   useEffect(() => {
     if (pathname === '/') {
-      updateDocumentMeta(`${SITE.brandName} — Residential Architectural Services`, SITE.intro);
+      updateDocumentMeta(`${SITE.brandName} | Residential Architectural Services`, SITE.intro);
     } else if (pathname === '/projects') {
       updateDocumentMeta(
-        `Projects — ${SITE.brandName}`,
+        `Projects | ${SITE.brandName}`,
         'Selected architectural drawings, concept studies and commission work from ARCHITEX.'
       );
     } else if (pathname.startsWith('/projects/')) {
       const slug = pathname.replace('/projects/', '');
       const project = PROJECTS.find((p) => p.slug === slug);
       updateDocumentMeta(
-        project ? `${project.title} — ${SITE.brandName}` : `Projects — ${SITE.brandName}`,
+        project ? `${project.title} | ${SITE.brandName}` : `Projects | ${SITE.brandName}`,
         project ? project.description : SITE.intro
       );
     } else if (pathname === '/studio') {
       updateDocumentMeta(
-        `Studio — ${SITE.brandName}`,
+        `Studio | ${SITE.brandName}`,
         'An introduction to ARCHITEX and its approach to residential architecture across the UK.'
       );
     } else if (pathname === '/services') {
       updateDocumentMeta(
-        `Services — ${SITE.brandName}`,
+        `Services | ${SITE.brandName}`,
         'Architecture & Design, Planning & Permissions, and Technical Design services for UK homeowners.'
       );
     } else if (pathname.startsWith('/services/')) {
       const slug = pathname.replace('/services/', '');
       const service = SERVICES.find((s) => s.slug === slug);
       updateDocumentMeta(
-        service ? `${service.title} — ${SITE.brandName}` : `Services — ${SITE.brandName}`,
+        service ? `${service.title} | ${SITE.brandName}` : `Services | ${SITE.brandName}`,
         service ? service.intro : 'Residential architectural services from ARCHITEX.'
       );
     } else if (pathname === '/contact') {
       updateDocumentMeta(
-        `Contact — ${SITE.brandName}`,
+        `Contact | ${SITE.brandName}`,
         'Contact ARCHITEX to discuss your residential architectural project.'
       );
     } else if (pathname === '/faq') {
       updateDocumentMeta(
-        `FAQ — ${SITE.brandName}`,
+        `FAQ | ${SITE.brandName}`,
         'Answers to common questions about working with ARCHITEX.'
       );
     } else if (pathname === '/privacy') {
-      updateDocumentMeta(`Privacy Policy — ${SITE.brandName}`, `Privacy policy for ${SITE.brandName}.`);
+      updateDocumentMeta(`Privacy Policy | ${SITE.brandName}`, `Privacy policy for ${SITE.brandName}.`);
     } else if (pathname === '/cookies') {
-      updateDocumentMeta(`Cookie Policy — ${SITE.brandName}`, `Cookie policy for ${SITE.brandName}.`);
+      updateDocumentMeta(`Cookie Policy | ${SITE.brandName}`, `Cookie policy for ${SITE.brandName}.`);
     } else if (pathname === '/terms') {
-      updateDocumentMeta(`Terms — ${SITE.brandName}`, `Website terms for ${SITE.brandName}.`);
+      updateDocumentMeta(`Terms | ${SITE.brandName}`, `Website terms for ${SITE.brandName}.`);
     } else {
-      updateDocumentMeta(`${SITE.brandName} — Residential Architectural Services`, SITE.intro);
+      updateDocumentMeta(`${SITE.brandName} | Residential Architectural Services`, SITE.intro);
     }
   }, [pathname]);
 

@@ -371,7 +371,7 @@ export function ContactForm() {
           Prepare enquiry email
         </button>
         <p className="text-xs text-[#736e65] font-light">
-          Drafts an email only — nothing is stored on this site.
+          Opens an email draft only. Nothing is stored on this website.
         </p>
       </div>
     </form>

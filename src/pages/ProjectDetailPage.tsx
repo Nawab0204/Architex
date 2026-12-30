@@ -5,6 +5,7 @@ import { Lightbox } from '../components/Lightbox';
 import { ProjectDrawingsViewer } from '../components/ProjectDrawingsViewer';
 import { EditorialImage } from '../components/EditorialImage';
 import { ProjectCard } from '../components/ProjectCard';
+import { ElmcroftCaseStudyPage } from './ElmcroftCaseStudyPage';
 import { PROJECTS } from '../data/projects';
 import { Link } from '../context/NavigationContext';
 import { ArrowLeft, ArrowRight, ChevronDown, Download, ExternalLink } from 'lucide-react';
@@ -12,6 +13,10 @@ import { ArrowLeft, ArrowRight, ChevronDown, Download, ExternalLink } from 'luci
 export function ProjectDetailPage({ slug }: { slug: string }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+
+  if (slug === 'residential-loft-conversion-technical-compliance') {
+    return <ElmcroftCaseStudyPage />;
+  }
 
   const projectIndex = PROJECTS.findIndex((p) => p.slug === slug);
   const project = PROJECTS[projectIndex];
@@ -95,13 +100,18 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
             {project.isOpenSource && (
               <div className="max-w-3xl border-l-2 border-[#1a1a1a] bg-white/70 px-5 py-4 space-y-1.5 text-sm">
                 <p className="font-medium text-[#1a1a1a]">
-                  Attributed open-source reference study — not an ARCHITEX commission
+                  Attributed open-source reference study (not an ARCHITEX commission)
                 </p>
                 <p className="text-[#5c5850] font-light leading-relaxed">
                   Originally published by{' '}
                   <span className="text-[#1a1a1a] font-normal">{project.sourceAttribution}</span>
                   {project.licence ? ` (${project.licence})` : ''}.
                 </p>
+                {project.imageDisclaimer && (
+                  <p className="text-xs text-[#736e65] font-light leading-relaxed pt-1">
+                    {project.imageDisclaimer}
+                  </p>
+                )}
                 {project.sourceUrl && (
                   <a
                     href={project.sourceUrl}
@@ -118,7 +128,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
           </header>
 
           {/* Primary Hero Visual */}
-          <figure className="space-y-3">
+          <div>
             <button
               type="button"
               onClick={() => openGalleryAt(0)}
@@ -137,12 +147,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                 }`}
               />
             </button>
-            {project.imageDisclaimer && (
-              <figcaption className="text-xs text-[#736e65] font-light leading-relaxed max-w-[75ch]">
-                {project.imageDisclaimer}
-              </figcaption>
-            )}
-          </figure>
+          </div>
 
           {/* Concise overview */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
@@ -222,9 +227,11 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                           className={`w-full h-full ${isDrawingItem ? 'object-contain' : 'object-cover'}`}
                         />
                       </button>
-                      <figcaption className="text-xs text-[#736e65] leading-relaxed">
-                        {item.caption}
-                      </figcaption>
+                      {item.caption && item.caption.trim().length > 0 && (
+                        <figcaption className="text-xs text-[#736e65] leading-relaxed">
+                          {item.caption}
+                        </figcaption>
+                      )}
                     </figure>
                   );
                 })}
